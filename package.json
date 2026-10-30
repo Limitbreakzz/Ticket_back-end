@@ -7,6 +7,9 @@
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
     "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:seed": "node src/seed.js",
+    "db:generate": "prisma generate",
     "db:studio": "prisma studio"
   },
   "dependencies": {

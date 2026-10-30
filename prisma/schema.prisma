@@ -1,6 +1,7 @@
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 generator client {
@@ -68,7 +69,7 @@ model User {
   name       String
   password   String?
   role       Role     @default(USER)
-  avatar_url String?  @db.LongText
+  avatar_url String?  @db.Text
   dept_id    String?
   created_at DateTime @default(now())
 
@@ -92,7 +93,7 @@ model Ticket {
   subcategory  String?
   sla_due_date DateTime?
   resolved_at  DateTime?
-  attach_url   String?        @db.LongText
+  attach_url   String?        @db.Text
   user_id      String
   agent_id     String?
   manager_id   String?
@@ -144,7 +145,7 @@ model Comment {
   ticket_id  String
   user_id    String
   message    String    @db.Text
-  attach_url String?   @db.LongText
+  attach_url String?   @db.Text
   is_edited  Boolean   @default(false)
   created_at DateTime  @default(now())
   updated_at DateTime? @updatedAt
@@ -181,7 +182,7 @@ model Attachment {
   attach_id  String   @id @default(uuid())
   file_name  String
   file_type  String
-  file_url   String   @db.LongText
+  file_url   String   @db.Text
   user_id    String?
   ticket_id  String?
   created_at DateTime @default(now())

@@ -225,10 +225,8 @@ async function main() {
 
   console.log(`✅ สร้างผู้ใช้งานครบ ${users.length} คน (Admin: 1, Manager: 11, User: 48)`);
 
-  // 3. Create 1,680 Realistic Tickets
-  console.log('🎫 3. กำลังสร้างข้อมูล Ticket จำนวน 1,680 รายการพร้อมแชท รูปภาพ และประวัติการทำงาน...');
-  
-  const TOTAL_TICKETS = 1680;
+  const TOTAL_TICKETS = parseInt(process.env.SEED_TICKETS || '60', 10);
+  console.log(`🎫 3. กำลังสร้างข้อมูล Ticket จำนวน ${TOTAL_TICKETS} รายการพร้อมแชท รูปภาพ และประวัติการทำงาน...`);
   let createdCount = 0;
   const batchSize = 100;
 
